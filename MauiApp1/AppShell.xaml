@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MauiApp1.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:pages="clr-namespace:MauiApp1.Pages"
+    Shell.FlyoutBehavior="Flyout">
+    <!-- Standart hesap makinesi sayfası -->
+
+    <FlyoutItem Title="Standart" Icon="calculator.png">
+        <ShellContent
+            Title="Standart"
+            ContentTemplate="{DataTemplate pages:StandardCalculatorPage}"
+            Route="StandardPage" />
+    </FlyoutItem>
+
+    <!-- Bilimsel hesap makinesi sayfası -->
+    <FlyoutItem Title="Bilimsel" Icon="calculator.png">
+        <ShellContent
+            Title="Bilimsel"
+            ContentTemplate="{DataTemplate pages:ScientificCalculatorPage}"
+            Route="ScientificPage" />
+    </FlyoutItem>
+
+</Shell>

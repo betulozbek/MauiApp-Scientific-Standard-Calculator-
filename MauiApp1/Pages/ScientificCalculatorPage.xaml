@@ -1,0 +1,185 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.Pages.ScientificCalculatorPage"
+             Title="Bilimsel Hesap Makinesi"
+             BackgroundColor="#1E1E1E">
+
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Bg">#1E1E1E</Color>
+            <Color x:Key="BtnDark">#2D2D2D</Color>
+            <Color x:Key="BtnLight">#3C3C3C</Color>
+            <Color x:Key="Txt">#FFFFFF</Color>
+            <Color x:Key="Eq">#7743DB</Color>
+
+            <Style x:Key="BaseButton" TargetType="Button">
+                <Setter Property="FontSize" Value="18" />
+                <Setter Property="TextColor" Value="{StaticResource Txt}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource BtnDark}" />
+                <Setter Property="CornerRadius" Value="8" />
+                <Setter Property="BorderWidth" Value="0"/>
+            </Style>
+            <Style TargetType="Button" BasedOn="{StaticResource BaseButton}" />
+            <Style x:Key="FunctionButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="BackgroundColor" Value="{StaticResource BtnLight}" />
+            </Style>
+            <Style x:Key="EqualsButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="BackgroundColor" Value="{StaticResource Eq}" />
+                <Setter Property="TextColor" Value="White" />
+            </Style>
+            <Style x:Key="MemoryButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="BackgroundColor" Value="{StaticResource Bg}"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid ColumnSpacing="5" RowSpacing="5" Padding="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label x:Name="ResultDisplay" Text="0" Grid.Row="0" Grid.ColumnSpan="5" FontSize="56" TextColor="White" HorizontalTextAlignment="End" VerticalTextAlignment="End" Padding="0,0,10,0"/>
+        <Button x:Name="DegRadBtn" Text="DEG" Grid.Row="1" Grid.Column="0" Style="{StaticResource MemoryButton}" Clicked="Mode_Clicked"/>
+        <Button x:Name="FormatBtn" Text="F-E" Grid.Row="1" Grid.Column="1" Style="{StaticResource MemoryButton}" Clicked="Mode_Clicked"/>
+        <Grid Grid.Row="2" Grid.ColumnSpan="5" ColumnSpacing="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Text="MC" Style="{StaticResource MemoryButton}" Clicked="Memory_Clicked"/>
+            <Button Grid.Column="1" Text="MR" Style="{StaticResource MemoryButton}" Clicked="Memory_Clicked"/>
+            <Button Grid.Column="2" Text="M+" Style="{StaticResource MemoryButton}" Clicked="Memory_Clicked"/>
+            <Button Grid.Column="3" Text="M-" Style="{StaticResource MemoryButton}" Clicked="Memory_Clicked"/>
+            <Button Grid.Column="4" Text="MS" Style="{StaticResource MemoryButton}" Clicked="Memory_Clicked"/>
+        </Grid>
+        <Button x:Name="TrigMenuButton" Text="Trigonometri ▾" Grid.Row="3" Grid.Column="0" Grid.ColumnSpan="2" Style="{StaticResource MemoryButton}" HorizontalOptions="Start" Clicked="MenuToggle_Clicked"/>
+        <Button x:Name="FuncMenuButton" Text="İşlev ▾" Grid.Row="3" Grid.Column="2" Grid.ColumnSpan="2" Style="{StaticResource MemoryButton}" HorizontalOptions="Start" Clicked="MenuToggle_Clicked"/>
+
+        <Grid Grid.Row="4" Grid.RowSpan="7" Grid.ColumnSpan="5" ColumnSpacing="5" RowSpacing="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+
+            <Button x:Name="SecondBtnFunc" Text="2ⁿᵈ" Grid.Row="0" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="ToggleSecond_Clicked"/>
+            <Button Text="π" Grid.Row="0" Grid.Column="1" Style="{StaticResource FunctionButton}" Clicked="Constant_Clicked"/>
+            <Button Text="e" Grid.Row="0" Grid.Column="2" Style="{StaticResource FunctionButton}" Clicked="Constant_Clicked"/>
+            <Button Text="C" Grid.Row="0" Grid.Column="3" Style="{StaticResource FunctionButton}" Clicked="Control_Clicked"/>
+            <Button Text="⌫" Grid.Row="0" Grid.Column="4" Style="{StaticResource FunctionButton}" Clicked="Control_Clicked"/>
+
+            <Button x:Name="SquareButton" Text="x²" Grid.Row="1" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="1/x" Grid.Row="1" Grid.Column="1" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="|x|" Grid.Row="1" Grid.Column="2" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="exp" Grid.Row="1" Grid.Column="3" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+            <Button Text="mod" Grid.Row="1" Grid.Column="4" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+
+            <Button x:Name="SqrtButton" Text="²√x" Grid.Row="2" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="(" Grid.Row="2" Grid.Column="1" Style="{StaticResource FunctionButton}" Clicked="Parenthesis_Clicked"/>
+            <Button Text=")" Grid.Row="2" Grid.Column="2" Style="{StaticResource FunctionButton}" Clicked="Parenthesis_Clicked"/>
+            <Button Text="n!" Grid.Row="2" Grid.Column="3" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="÷" Grid.Row="2" Grid.Column="4" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+
+            <Button x:Name="PowerButton" Text="xʸ" Grid.Row="3" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+            <Button Text="7" Grid.Row="3" Grid.Column="1" Clicked="Number_Clicked"/>
+            <Button Text="8" Grid.Row="3" Grid.Column="2" Clicked="Number_Clicked"/>
+            <Button Text="9" Grid.Row="3" Grid.Column="3" Clicked="Number_Clicked"/>
+            <Button Text="×" Grid.Row="3" Grid.Column="4" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+
+            <Button x:Name="TenPowerButton" Text="10ˣ" Grid.Row="4" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="4" Grid.Row="4" Grid.Column="1" Clicked="Number_Clicked"/>
+            <Button Text="5" Grid.Row="4" Grid.Column="2" Clicked="Number_Clicked"/>
+            <Button Text="6" Grid.Row="4" Grid.Column="3" Clicked="Number_Clicked"/>
+            <Button Text="−" Grid.Row="4" Grid.Column="4" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+
+            <Button x:Name="LogButton" Text="log" Grid.Row="5" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="1" Grid.Row="5" Grid.Column="1" Clicked="Number_Clicked"/>
+            <Button Text="2" Grid.Row="5" Grid.Column="2" Clicked="Number_Clicked"/>
+            <Button Text="3" Grid.Row="5" Grid.Column="3" Clicked="Number_Clicked"/>
+            <Button Text="+" Grid.Row="5" Grid.Column="4" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+
+            <Button x:Name="LnButton" Text="ln" Grid.Row="6" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="+/-" Grid.Row="6" Grid.Column="1" Style="{StaticResource FunctionButton}" Clicked="Control_Clicked"/>
+            <Button Text="0" Grid.Row="6" Grid.Column="2" Clicked="Number_Clicked"/>
+            <Button x:Name="DecimalBtn" Text="," Grid.Row="6" Grid.Column="3" Clicked="Number_Clicked"/>
+            <Button Text="=" Grid.Row="6" Grid.Column="4" Style="{StaticResource EqualsButton}" Clicked="Equals_Clicked"/>
+        </Grid>
+
+        <Grid x:Name="TrigonometryFlyout" IsVisible="False" BackgroundColor="{StaticResource Bg}"
+              Grid.Row="4" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="4" 
+              ColumnSpacing="5" RowSpacing="5" Padding="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button x:Name="SecondBtnTrig" Text="2ⁿᵈ" Grid.Row="0" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="ToggleSecond_Clicked"/>
+            <Button x:Name="SinButton" Text="sin" Grid.Row="0" Grid.Column="1" Style="{StaticResource FunctionButton}" Clicked="Trig_Clicked"/>
+            <Button x:Name="CosButton" Text="cos" Grid.Row="0" Grid.Column="2" Style="{StaticResource FunctionButton}" Clicked="Trig_Clicked"/>
+            <Button x:Name="TanButton" Text="tan" Grid.Row="0" Grid.Column="3" Style="{StaticResource FunctionButton}" Clicked="Trig_Clicked"/>
+            <Button Text="hyp" Grid.Row="1" Grid.Column="0" Style="{StaticResource FunctionButton}" IsEnabled="False"/>
+            <Button x:Name="SecButton" Text="sec" Grid.Row="1" Grid.Column="1" Style="{StaticResource FunctionButton}" Clicked="Trig_Clicked"/>
+            <Button x:Name="CscButton" Text="csc" Grid.Row="1" Grid.Column="2" Style="{StaticResource FunctionButton}" Clicked="Trig_Clicked"/>
+            <Button x:Name="CotButton" Text="cot" Grid.Row="1" Grid.Column="3" Style="{StaticResource FunctionButton}" Clicked="Trig_Clicked"/>
+        </Grid>
+
+        <Grid x:Name="FunctionFlyout" IsVisible="False" BackgroundColor="{StaticResource Bg}"
+              Grid.Row="4" Grid.RowSpan="2" Grid.Column="0" Grid.ColumnSpan="4"
+              ColumnSpacing="5" RowSpacing="5" Padding="5">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Text="|x|" Grid.Row="0" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="⌊x⌋" Grid.Row="0" Grid.Column="1" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="⌈x⌉" Grid.Row="0" Grid.Column="2" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="rand" Grid.Row="1" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="ScientificFunction_Clicked"/>
+            <Button Text="→dms" Grid.Row="1" Grid.Column="1" Style="{StaticResource FunctionButton}" Clicked="SciUnary_Clicked"/>
+            <Button Text="→deg" Grid.Row="1" Grid.Column="2" Style="{StaticResource FunctionButton}" Clicked="SciUnary_Clicked"/>
+        </Grid>
+    </Grid>
+</ContentPage>

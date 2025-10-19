@@ -1,0 +1,100 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="MauiApp1.Pages.StandardCalculatorPage"
+             Title="Standart Hesap Makinesi"
+             BackgroundColor="#1E1E1E">
+    <ContentPage.Resources>
+        <ResourceDictionary>
+            <Color x:Key="Bg">#1E1E1E</Color>
+            <Color x:Key="BtnDark">#2D2D2D</Color>
+            <Color x:Key="BtnLight">#3C3C3C</Color>
+            <Color x:Key="Txt">#FFFFFF</Color>
+            <Color x:Key="Eq">#7743DB</Color>
+            <Style x:Key="BaseButton" TargetType="Button" CanCascade="True">
+                <Setter Property="FontSize" Value="24" />
+                <Setter Property="TextColor" Value="{StaticResource Txt}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource BtnDark}" />
+                <Setter Property="CornerRadius" Value="8" />
+            </Style>
+            <Style TargetType="Button" BasedOn="{StaticResource BaseButton}" />
+            <Style x:Key="FunctionButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="BackgroundColor" Value="{StaticResource BtnLight}" />
+                <Setter Property="FontSize" Value="20" />
+            </Style>
+            <Style x:Key="EqualsButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="BackgroundColor" Value="{StaticResource Eq}" />
+            </Style>
+            <Style x:Key="MemoryButton" TargetType="Button" BasedOn="{StaticResource BaseButton}">
+                <Setter Property="FontSize" Value="14" />
+                <Setter Property="BackgroundColor" Value="{StaticResource Bg}"/>
+            </Style>
+        </ResourceDictionary>
+    </ContentPage.Resources>
+
+    <Grid ColumnSpacing="5" RowSpacing="5" Padding="10">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="2*"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <Label x:Name="ResultDisplay" Text="0" Grid.Row="0" Grid.ColumnSpan="4" FontSize="56" TextColor="White" HorizontalTextAlignment="End" VerticalTextAlignment="End" Padding="10"/>
+
+        <Grid Grid.Row="1" Grid.ColumnSpan="4" ColumnSpacing="5">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+                <ColumnDefinition Width="*"/>
+            </Grid.ColumnDefinitions>
+            <Button Grid.Column="0" Text="MC" Style="{StaticResource MemoryButton}" Clicked="Memory_Clicked"/>
+            <Button Grid.Column="1" Text="MR" Style="{StaticResource MemoryButton}" Clicked="Memory_Clicked"/>
+            <Button Grid.Column="2" Text="M+" Style="{StaticResource MemoryButton}" Clicked="Memory_Clicked"/>
+            <Button Grid.Column="3" Text="M-" Style="{StaticResource MemoryButton}" Clicked="Memory_Clicked"/>
+            <Button Grid.Column="4" Text="MS" Style="{StaticResource MemoryButton}" Clicked="Memory_Clicked"/>
+        </Grid>
+
+        <Button Text="%" Grid.Row="2" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+        <Button Text="CE" Grid.Row="2" Grid.Column="1" Style="{StaticResource FunctionButton}" Clicked="Control_Clicked"/>
+        <Button Text="C" Grid.Row="2" Grid.Column="2" Style="{StaticResource FunctionButton}" Clicked="Control_Clicked"/>
+        <Button Text="⌫" Grid.Row="2" Grid.Column="3" Style="{StaticResource FunctionButton}" Clicked="Control_Clicked"/>
+
+        <Button Text="1/x" Grid.Row="3" Grid.Column="0" Style="{StaticResource FunctionButton}" Clicked="UnaryFunction_Clicked"/>
+        <Button Text="x²" Grid.Row="3" Grid.Column="1" Style="{StaticResource FunctionButton}" Clicked="UnaryFunction_Clicked"/>
+        <Button Text="²√x" Grid.Row="3" Grid.Column="2" Style="{StaticResource FunctionButton}" Clicked="UnaryFunction_Clicked"/>
+        <Button Text="÷" Grid.Row="3" Grid.Column="3" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+
+        <Button Text="7" Grid.Row="4" Grid.Column="0" Clicked="Number_Clicked"/>
+        <Button Text="8" Grid.Row="4" Grid.Column="1" Clicked="Number_Clicked"/>
+        <Button Text="9" Grid.Row="4" Grid.Column="2" Clicked="Number_Clicked"/>
+        <Button Text="×" Grid.Row="4" Grid.Column="3" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+
+        <Button Text="4" Grid.Row="5" Grid.Column="0" Clicked="Number_Clicked"/>
+        <Button Text="5" Grid.Row="5" Grid.Column="1" Clicked="Number_Clicked"/>
+        <Button Text="6" Grid.Row="5" Grid.Column="2" Clicked="Number_Clicked"/>
+        <Button Text="−" Grid.Row="5" Grid.Column="3" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+
+        <Button Text="1" Grid.Row="6" Grid.Column="0" Clicked="Number_Clicked"/>
+        <Button Text="2" Grid.Row="6" Grid.Column="1" Clicked="Number_Clicked"/>
+        <Button Text="3" Grid.Row="6" Grid.Column="2" Clicked="Number_Clicked"/>
+        <Button Text="+" Grid.Row="6" Grid.Column="3" Style="{StaticResource FunctionButton}" Clicked="Operator_Clicked"/>
+
+        <Button Text="+/-" Grid.Row="7" Grid.Column="0" Clicked="Control_Clicked"/>
+        <Button Text="0" Grid.Row="7" Grid.Column="1" Clicked="Number_Clicked"/>
+        <Button x:Name="DecimalBtn" Text="," Grid.Row="7" Grid.Column="2" Clicked="Number_Clicked"/>
+        <Button Text="=" Grid.Row="7" Grid.Column="3" Style="{StaticResource EqualsButton}" Clicked="Equals_Clicked"/>
+    </Grid>
+</ContentPage>
